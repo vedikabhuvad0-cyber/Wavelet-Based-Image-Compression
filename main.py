@@ -45,7 +45,7 @@ def compress_image():
     reconstructed = pywt.idwt2((LL, (LH, HL, HH)), 'haar')
     reconstructed = reconstructed[:img.shape[0], :img.shape[1]]
     reconstructed = np.clip(reconstructed, 0, 255).astype(np.uint8)
-
+    os.makedirs("compressed", exist_ok=True)
     output_path = "compressed/gui_compressed.jpg"
     cv2.imwrite(output_path, reconstructed,
                 [cv2.IMWRITE_JPEG_QUALITY, 50])
